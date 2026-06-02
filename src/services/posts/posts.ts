@@ -8,32 +8,32 @@ import { get, post, put, del } from "../api/client";
 // Define the Post interface according to Noroff API v2 structure
 export interface NoroffPost {
   id: number;
-  title: string;
-  body: string;
-  tags: string[];
+  title: string | null;
+  body: string | null;
+  tags: string[] | null;
   media?: {
     url: string;
     alt: string;
-  };
+  } | null;
   created: string;
   updated: string;
   author: {
     name: string;
     email: string;
-    bio?: string;
+    bio?: string | null;
     avatar?: {
       url: string;
       alt: string;
-    };
-  };
+    } | null;
+  } | null;
   _count: {
     comments: number;
     reactions: number;
-  };
+  } | null;
   reactions?: Array<{
     symbol: string;
     count: number;
-  }>;
+  }> | null;
 }
 
 export interface PostsApiResponse {

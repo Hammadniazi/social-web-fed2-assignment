@@ -165,7 +165,9 @@ export async function fetchApiKey(
       method: "POST",
       headers: {
         Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
       },
+      body: JSON.stringify({ name: "Social App Key" }),
     }
   );
 

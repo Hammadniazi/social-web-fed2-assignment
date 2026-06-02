@@ -17,17 +17,16 @@ export default function postCard(
   post: NoroffPost,
   animationDelay: number = 0
 ): string {
-  const {
-    id,
-    title = "",
-    body = "",
-    tags = [],
-    media,
-    created,
-    author = { name: "Unknown", email: "unknown@mail.com" },
-    _count = { comments: 0, reactions: 0 },
-    reactions = [],
-  } = post;
+  const { id, media, created } = post;
+
+  // Use null-coalescing for ALL fields — destructuring defaults only apply for
+  // undefined, not null, and the Noroff API can return null for any of these.
+  const title = post.title ?? "";
+  const body = post.body ?? "";
+  const tags = post.tags ?? [];
+  const author = post.author ?? { name: "Unknown", email: "unknown@mail.com" };
+  const _count = post._count ?? { comments: 0, reactions: 0 };
+  const reactions = post.reactions ?? [];
 
   // Check if current user owns this post
   const currentUser = getLocalItem("user");

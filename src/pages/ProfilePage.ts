@@ -349,7 +349,7 @@ function renderProfilePost(post: NoroffPost, index: number): string {
         <div class="post-meta">
           <span class="post-time">${timeAgo}</span>
           <span class="post-stats">
-            ${post._count.reactions} reactions · ${post._count.comments} comments
+            ${post._count?.reactions ?? 0} reactions · ${post._count?.comments ?? 0} comments
           </span>
         </div>
       </div>

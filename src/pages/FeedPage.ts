@@ -65,7 +65,7 @@ export default async function FeedPage(): Promise<string> {
         } else {
           postsResponse = await getPublicPosts(postsPerPage, currentPage);
         }
-        posts = postsResponse.data;
+        posts = postsResponse?.data ?? [];
       } catch (error) {
         console.log('Failed to load posts:', error);
         posts = [];

@@ -157,18 +157,19 @@ async function enhancedSearch(query: string): Promise<SearchResult[]> {
   try {
     // Search for posts
     const postsResponse = await getAllPosts(50, 1);
+    const lowerQuery = query.toLowerCase();
     const matchingPosts: NoroffPost[] = postsResponse.data.filter(
       (post: NoroffPost) =>
-        post.title.toLowerCase().includes(query.toLowerCase()) ||
-        post.body.toLowerCase().includes(query.toLowerCase()) ||
-        post.author.name.toLowerCase().includes(query.toLowerCase())
+        (post.title ?? '').toLowerCase().includes(lowerQuery) ||
+        (post.body ?? '').toLowerCase().includes(lowerQuery) ||
+        (post.author?.name ?? '').toLowerCase().includes(lowerQuery)
     );
 
     // Add unique users from matching posts
     const uniqueUsers = new Map();
     matchingPosts.forEach((post: NoroffPost) => {
-      if (post.author.name.toLowerCase().includes(query.toLowerCase())) {
-        uniqueUsers.set(post.author.name, post.author);
+      if ((post.author?.name ?? '').toLowerCase().includes(lowerQuery)) {
+        uniqueUsers.set(post.author!.name, post.author);
       }
     });
 
