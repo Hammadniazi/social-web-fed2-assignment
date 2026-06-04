@@ -40,7 +40,7 @@
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
   background: var(--bg-primary);
   background-image:
     radial-gradient(
@@ -1054,7 +1054,7 @@ body {
 }
 
 .feature-card::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -1177,7 +1177,7 @@ body {
 }
 
 .auth-container::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   background:
@@ -1208,7 +1208,7 @@ body {
 }
 
 .auth-card::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -1519,7 +1519,7 @@ body {
 }
 
 .back-btn::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: -100%;
@@ -1578,7 +1578,7 @@ body {
 }
 
 .follow-btn::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: -100%;
@@ -1629,7 +1629,7 @@ body {
 }
 
 .follow-btn.following:hover::after {
-  content: 'Unfollow';
+  content: "Unfollow";
   position: absolute;
   top: 50%;
   left: 50%;
@@ -2310,7 +2310,7 @@ body {
 }
 
 .feed-container {
-  max-width: 1200px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 0 1rem;
 }
@@ -2337,9 +2337,10 @@ body {
 }
 
 .posts-container {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: stretch;
 }
 
 .post-card {
@@ -2347,12 +2348,15 @@ body {
   backdrop-filter: blur(20px);
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius-lg);
-  padding: 2rem;
+  padding: 1.1rem;
   box-shadow: var(--shadow-lg);
   transition: var(--transition);
   cursor: pointer;
   overflow: hidden;
   animation: fadeInUp 0.6s ease forwards;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .post-card:hover {
@@ -2361,14 +2365,15 @@ body {
 }
 
 .post-media-preview {
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
   border-radius: var(--border-radius);
   overflow: hidden;
+  aspect-ratio: 16 / 10;
 }
 
 .post-image-preview {
   width: 100%;
-  max-height: 400px;
+  height: 100%;
   object-fit: cover;
   border-radius: var(--border-radius);
   transition: var(--transition);
@@ -2431,11 +2436,12 @@ body {
 }
 
 .post-content-compact {
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
+  flex: 1;
 }
 
 .post-title-compact {
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 0.5rem;
@@ -2476,13 +2482,14 @@ body {
 }
 
 .post-actions-compact {
-  padding-top: 1rem;
+  padding-top: 0.75rem;
   border-top: 1px solid var(--border-color);
-  margin-top: 1rem;
+  margin-top: auto;
 }
 
 .action-buttons-compact {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
@@ -2499,6 +2506,9 @@ body {
   cursor: pointer;
   transition: var(--transition);
   backdrop-filter: blur(10px);
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: 0;
 }
 
 .action-btn-compact:hover {
@@ -2520,6 +2530,55 @@ body {
 
 .action-label {
   font-size: 0.8rem;
+}
+
+@media (min-width: 720px) {
+  .posts-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .posts-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .posts-container {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .feed-container {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .feed-title {
+    font-size: 2.1rem;
+  }
+
+  .post-card {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .feed-title {
+    font-size: 1.8rem;
+  }
+
+  .action-btn-compact {
+    flex: 1 1 calc(50% - 0.25rem);
+  }
+
+  .post-header-compact {
+    margin-bottom: 0.75rem;
+  }
 }
 
 .load-more-container {
