@@ -11,11 +11,9 @@ GitHub Repository: [https://github.com/Hammadniazi/social-web-fed2-assignment](h
 
 API Base URL: [https://v2.api.noroff.dev/social/posts](https://v2.api.noroff.dev/social/posts)
 
-## Login Details (Demo)
+## Demo login
 
-Email: [h-s-r@stud.noroff.no](mailto:h-s-r@stud.noroff.no)
-
-Password: Noroff@123
+Registration needs a @stud.noroff.no email. If you want to try the app, contact me and I will send you a demo login.
 
 ## Features
 
